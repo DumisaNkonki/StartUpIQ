@@ -6,7 +6,11 @@ import { Resend } from "resend";
 import type { EvaluationResult } from "./stages";
 import { STAGE_LABELS } from "./stages";
 
-const SITE_URL = process.env.SITE_URL ?? "https://startupiq.ai";
+// Keep outbound links pointed at the canonical public site. SITE_URL may override this
+// for a deployment, but the production default is intentionally explicit.
+const SITE_URL =
+  process.env.SITE_URL ??
+  "https://d86f8f66261a63be9148b63638779af9.ctonew.app";
 
 function getResend(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
@@ -15,6 +19,21 @@ function getResend(): Resend | null {
     return null;
   }
   return new Resend(apiKey);
+}
+
+function buildEmailText(result: EvaluationResult): string {
+  const stageLabel = STAGE_LABELS[result.detectedStage] ?? result.detectedStage;
+  return [
+    `StartupIQ evaluation for ${result.startupName}`,
+    `${stageLabel} Stage · ${result.scoreLabel} · ${result.overallScore}/100`,
+    "",
+    result.summary,
+    "",
+    "View your full report:",
+    `${SITE_URL}/results`,
+    "",
+    `Powered by StartupIQ: ${SITE_URL}`,
+  ].join("\n");
 }
 
 function buildEmailHtml(result: EvaluationResult): string {
@@ -189,7 +208,11 @@ export async function sendEvaluationEmail(
   const resend = getResend();
   if (!resend) return false;
 
-  const fromEmail = process.env.FROM_EMAIL ?? "noreply@startupiq.ai";
+  const fromEmail = process.env.FROM_EMAIL;
+  if (!fromEmail) {
+    console.warn("FROM_EMAIL not set — email sending disabled.");
+    return false;
+  }
   const subject = `Your StartupIQ Evaluation: ${result.startupName} scored ${result.overallScore}/100`;
 
   try {
@@ -198,6 +221,7 @@ export async function sendEvaluationEmail(
       to: [email],
       subject,
       html: buildEmailHtml(result),
+      text: buildEmailText(result),
     });
 
     if (error) {
