@@ -19,6 +19,21 @@ function getResend(): Resend | null {
   return new Resend(apiKey);
 }
 
+function buildEmailText(result: EvaluationResult): string {
+  const stageLabel = STAGE_LABELS[result.detectedStage] ?? result.detectedStage;
+  return [
+    `StartupIQ evaluation for ${result.startupName}`,
+    `${stageLabel} Stage · ${result.scoreLabel} · ${result.overallScore}/100`,
+    "",
+    result.summary,
+    "",
+    "View your full report:",
+    `${SITE_URL}/results`,
+    "",
+    `Powered by StartupIQ: ${SITE_URL}`,
+  ].join("\n");
+}
+
 function buildEmailHtml(result: EvaluationResult): string {
   const {
     startupName,
