@@ -6,7 +6,9 @@ import { Resend } from "resend";
 import type { EvaluationResult } from "./stages";
 import { STAGE_LABELS } from "./stages";
 
-const SITE_URL = process.env.SITE_URL ?? "https://startupiq.ai";
+// Keep transactional links pointed at the canonical public site. This is intentionally
+// not configurable so reports never inherit a local or untrusted host value.
+const SITE_URL = "https://d86f8f66261a63be9148b63638779af9.ctonew.app";
 
 function getResend(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
@@ -189,8 +191,22 @@ export async function sendEvaluationEmail(
   const resend = getResend();
   if (!resend) return false;
 
-  const fromEmail = process.env.FROM_EMAIL ?? "noreply@startupiq.ai";
+  const fromEmail = process.env.RESEND_EMAIL_FROM;
+  if (!fromEmail) {
+    console.warn("RESEND_EMAIL_FROM not set — email sending disabled.");
+    return false;
+  }
+
   const subject = `Your StartupIQ Evaluation: ${result.startupName} scored ${result.overallScore}/100`;
+  const text = [
+    `StartupIQ evaluation for ${result.startupName}`,
+    `Score: ${result.overallScore}/100 (${result.scoreLabel})`,
+    `Stage: ${STAGE_LABELS[result.detectedStage] ?? result.detectedStage}`,
+    "",
+    result.summary,
+    "",
+    `View your full report: ${SITE_URL}/results`,
+  ].join("\n");
 
   try {
     const { error } = await resend.emails.send({
@@ -198,6 +214,7 @@ export async function sendEvaluationEmail(
       to: [email],
       subject,
       html: buildEmailHtml(result),
+      text,
     });
 
     if (error) {
