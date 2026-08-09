@@ -62,35 +62,36 @@ function RootComponent() {
 
 function SiteNav() {
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-gray-800/60 bg-gray-950/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
-        <Link to="/" className="flex items-center gap-2">
+    <nav aria-label="Primary navigation" className="sticky top-0 z-50 w-full border-b border-gray-800/60 bg-gray-950/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+        <Link to="/" aria-label="StartupIQ home" className="flex items-center gap-2">
           <span className="text-lg font-bold tracking-tight">
             <span className="text-indigo-400">Startup</span>
             <span className="text-white">IQ</span>
           </span>
         </Link>
-        <div className="flex items-center gap-6 text-sm text-gray-400">
-          <Link to="/" className="hover:text-white transition-colors [&.active]:text-white">
+        <div className="flex items-center gap-3 text-sm text-gray-400 sm:gap-6">
+          <Link to="/" className="hidden transition-colors hover:text-white [&.active]:text-white sm:inline">
             Home
           </Link>
           <Link
             to="/marketplace"
-            className="hover:text-white transition-colors [&.active]:text-white"
+            className="transition-colors hover:text-white [&.active]:text-white"
           >
             Marketplace
           </Link>
-          <a href="/#how-it-works" className="hover:text-white transition-colors">
+          <a href="/#how-it-works" className="hidden transition-colors hover:text-white md:inline">
             How It Works
           </a>
-          <a href="/#pricing" className="hover:text-white transition-colors">
+          <a href="/#pricing" className="hidden transition-colors hover:text-white md:inline">
             Pricing
           </a>
           <a
             href="/#submit"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-500 transition-colors"
+            className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500 sm:px-4 sm:text-sm"
           >
-            Evaluate Your Startup
+            <span className="sm:hidden">Evaluate free</span>
+            <span className="hidden sm:inline">Evaluate Your Startup</span>
           </a>
         </div>
       </div>

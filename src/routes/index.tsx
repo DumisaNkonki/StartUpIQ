@@ -40,38 +40,83 @@ function Hero() {
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <a
             href="#submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-indigo-600/30 hover:bg-indigo-500 transition-all"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-indigo-600/30 transition-all hover:bg-indigo-500 sm:px-8 sm:text-lg"
           >
-            Evaluate Your Startup Free
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 7l5 5m0 0l-5 5m5-5H6"
-              />
-            </svg>
+            Evaluate your startup free
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/marketplace"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-700 px-6 py-4 text-base font-semibold text-gray-300 transition-all hover:border-gray-500 hover:text-white sm:px-8 sm:text-lg"
+          >
+            Explore opportunities <span aria-hidden="true">→</span>
           </a>
           <a
             href="#how-it-works"
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-700 px-8 py-4 text-lg font-semibold text-gray-300 hover:border-gray-500 hover:text-white transition-all"
+            className="text-sm font-medium text-gray-400 underline decoration-gray-700 underline-offset-4 transition-colors hover:text-white sm:ml-2"
           >
-            See How It Works
+            See how it works
           </a>
         </div>
 
         {/* Trust indicators */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500">
-          <span>Stage-agnostic evaluation</span>
-          <span className="hidden sm:inline">·</span>
-          <span>AI-powered scoring</span>
-          <span className="hidden sm:inline">·</span>
-          <span>Investor-ready reports</span>
+        <div className="mt-16 grid max-w-3xl gap-3 text-left text-sm text-gray-400 sm:grid-cols-3 sm:gap-6 sm:text-center">
+          <div className="rounded-xl border border-gray-800/80 bg-gray-900/40 px-4 py-3">
+            <p className="font-semibold text-gray-200">For every stage</p>
+            <p className="mt-1 text-xs text-gray-500">Concept through acquisition-ready</p>
+          </div>
+          <div className="rounded-xl border border-gray-800/80 bg-gray-900/40 px-4 py-3">
+            <p className="font-semibold text-gray-200">Evidence-led context</p>
+            <p className="mt-1 text-xs text-gray-500">Scores with strengths, risks, and next steps</p>
+          </div>
+          <div className="rounded-xl border border-gray-800/80 bg-gray-900/40 px-4 py-3">
+            <p className="font-semibold text-gray-200">Permission-based visibility</p>
+            <p className="mt-1 text-xs text-gray-500">Choose when to be discoverable</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MarketplacePaths() {
+  return (
+    <section aria-labelledby="marketplace-paths" className="relative border-y border-gray-800/70 bg-gray-900/30 px-6 py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <span className="mb-4 inline-block rounded-full bg-indigo-500/10 px-4 py-1.5 text-sm font-medium text-indigo-300">
+            One platform, two sides
+          </span>
+          <h2 id="marketplace-paths" className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Turn evaluation into useful connections
+          </h2>
+          <p className="mt-4 text-gray-400">
+            StartupIQ gives founders a clearer next move and gives investors and acquirers a consistent way to assess opportunities.
+          </p>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="rounded-2xl border border-teal-500/20 bg-gray-950/70 p-6 sm:p-8">
+            <p className="text-sm font-semibold uppercase tracking-wider text-teal-400">For founders & builders</p>
+            <h3 className="mt-3 text-2xl font-bold">Know what to improve next.</h3>
+            <p className="mt-3 leading-relaxed text-gray-400">Submit an idea, prototype, MVP, or revenue business. Receive stage-appropriate evaluation, actionable recommendations, and optional visibility to relevant investors, acquirers, and partners.</p>
+            <ul className="mt-6 space-y-3 text-sm text-gray-300">
+              <li>✓ Start with a free basic evaluation</li>
+              <li>✓ Upgrade to deeper founder or investor-ready reports</li>
+              <li>✓ Control your profile privacy and discovery preferences</li>
+            </ul>
+            <a href="#submit" className="mt-7 inline-flex rounded-lg bg-teal-500 px-5 py-3 text-sm font-semibold text-gray-950 transition-colors hover:bg-teal-400">Get your startup evaluated <span aria-hidden="true" className="ml-2">→</span></a>
+          </div>
+          <div className="rounded-2xl border border-indigo-500/20 bg-gray-950/70 p-6 sm:p-8">
+            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-400">For investors & acquirers</p>
+            <h3 className="mt-3 text-2xl font-bold">Find signal beyond the usual lists.</h3>
+            <p className="mt-3 leading-relaxed text-gray-400">Browse a structured discovery marketplace with stage, category, technology, location, and intelligence context—so you can save relevant opportunities and request introductions when there is a fit.</p>
+            <ul className="mt-6 space-y-3 text-sm text-gray-300">
+              <li>✓ Search across startup stages and categories</li>
+              <li>✓ Compare summaries, reports, and evaluation dimensions</li>
+              <li>✓ Build a focused pipeline for potential deals</li>
+            </ul>
+            <a href="/marketplace" className="mt-7 inline-flex rounded-lg border border-indigo-400/50 px-5 py-3 text-sm font-semibold text-indigo-200 transition-colors hover:border-indigo-300 hover:text-white">Explore the marketplace <span aria-hidden="true" className="ml-2">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -791,6 +836,7 @@ function Home() {
   return (
     <div className="min-h-dvh">
       <Hero />
+      <MarketplacePaths />
       <HowItWorks />
       <Pricing />
       <SubmissionForm />
